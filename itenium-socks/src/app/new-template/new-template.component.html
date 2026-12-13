@@ -21,19 +21,74 @@
 
 
 <app-section [title]="'@switch(' + randomNumber + ')'">
-  @switch(randomNumber) {
-    @case(1) {<img src="/new-template/number1.jpg"> }
-    @case(2) {<img src="/new-template/number2.webp"> }
-    @case(3) {<img src="/new-template/number3.webp"> }
-    @case(4) {<img src="/new-template/number4.webp"> }
-    @case(5) {<img src="/new-template/number5.jpg"> }
-    @case(7) {<img src="/new-template/number7.jpg"> }
-    @default {<img src="/new-template/number6.jpg"> }
-  }
+  <div data-testid="switch">
+    @switch(randomNumber) {
+      @case(1) {<img src="/new-template/number1.jpg"> }
+      @case(2) {<img src="/new-template/number2.webp"> }
+      @case(3) {<img src="/new-template/number3.webp"> }
+      @case(4) {<img src="/new-template/number4.webp"> }
+      @case(5) {<img src="/new-template/number5.jpg"> }
+      @case(7) {<img src="/new-template/number7.jpg"> }
+      <!-- NG21.1: multiple cases, single block -->
+      @case(8)
+      @case(9) {<img src="/new-template/number8.jpg"> }
+      @default {<img src="/new-template/number6.jpg"> }
+    }
+  </div>
+</app-section>
+
+
+<app-section [title]="'@default never (' + status + ')'">
+  <!-- NG21.2: compile error when a value of the union is not handled -->
+  <span data-testid="exhaustive">
+    @switch(status) {
+      @case('open') {🔓 open}
+      @case('closed') {🔒 closed}
+      @default never;
+    }
+  </span>
 </app-section>
 
 
 <app-section [title]="'@let'">
   @let randomNr = randomObs$ | async;
   Nr = {{ randomNr }}
+</app-section>
+
+
+<app-section [title]="'Template Expressions'">
+  <!-- NG19.2 -->
+  <p>Template literal: <span data-testid="template-literal">{{ `hello ${name}` }}</span></p>
+
+  <!-- NG20 -->
+  <p>Tagged template literal: <span data-testid="tagged-template">{{ upper`hello ${name}` }}</span></p>
+  <p>2 ** 10 = <span data-testid="exponentiation">{{ 2 ** 10 }}</span></p>
+  <p>in: <span data-testid="in">@if ('admin' in user.roles) {admin}</span></p>
+  <p><button class="btn btn-secondary" data-testid="void" (click)="void save()">void save()</button> saved={{ saved }}</p>
+
+  <!-- NG21 -->
+  <p>/\d+/.test('{{ code }}') = <span data-testid="regex">{{ /\d+/.test(code) }}</span></p>
+
+  <!-- NG21.1 -->
+  <p>Spread: <span data-testid="spread">{{ [...elements, '🚀'].join(' ') }}</span></p>
+
+  <!-- NG21.2 -->
+  <p>Even numbers: <span data-testid="arrow-fn">{{ numbers.filter(n => n % 2 === 0).length }}</span></p>
+  <p>instanceof: <span data-testid="instanceof">@if (today instanceof Date) {Date}</span></p>
+
+  <!-- NG22: ?. returns undefined instead of null -->
+  <p>typeof missing?.name = <span data-testid="optional-chaining">{{ typeof missing?.name }}</span></p>
+
+  <!-- NG20.1: assignment operators, NG22.3: increment/decrement -->
+  <p>
+    <button
+      // NG22: comments inside an element tag
+      class="btn btn-secondary"
+      data-testid="assign"
+      (click)="counter += 10; counter /= 2"
+    >+= 10; /= 2</button>
+    <button class="btn btn-secondary" data-testid="increment" (click)="counter++">++</button>
+    <button class="btn btn-secondary" (click)="counter--">--</button>
+    counter = <span data-testid="counter">{{ counter }}</span>
+  </p>
 </app-section>
