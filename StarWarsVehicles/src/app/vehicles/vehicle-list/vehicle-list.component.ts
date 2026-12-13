@@ -3,10 +3,9 @@ import { NgFor, NgClass, NgIf } from '@angular/common';
 import { VehicleService } from '../vehicle.service';
 
 @Component({
-  selector: 'sw-vehicle-list',
-  standalone: true,
-  imports: [NgClass, NgFor, NgIf],
-  templateUrl: './vehicle-list.component.html'
+    selector: 'sw-vehicle-list',
+    imports: [NgClass, NgFor, NgIf],
+    templateUrl: './vehicle-list.component.html'
 })
 export class VehicleListComponent {
   pageTitle = 'Vehicles';

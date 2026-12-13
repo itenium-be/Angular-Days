@@ -5,10 +5,9 @@ import { VehicleService } from '../vehicle.service';
 import { CartService } from '../../cart/cart.service';
 
 @Component({
-  selector: 'sw-vehicle-detail',
-  standalone: true,
-  imports: [NgFor, NgIf, DecimalPipe],
-  templateUrl: './vehicle-detail.component.html'
+    selector: 'sw-vehicle-detail',
+    imports: [NgFor, NgIf, DecimalPipe],
+    templateUrl: './vehicle-detail.component.html'
 })
 export class VehicleDetailComponent {
   errorMessage = '';
