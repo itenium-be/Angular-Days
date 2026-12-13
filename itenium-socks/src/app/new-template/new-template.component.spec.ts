@@ -63,7 +63,7 @@ describe('NewTemplateComponent', () => {
 
     it('void', () => {
       click('void');
-      expect(component.saved).toBeTrue();
+      expect(component.saved).toBe(true);
     });
   });
 });
