@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SocksService } from '../socks/socks.service';
 import { Observable } from 'rxjs';
 import { Sock } from '../socks/sock.model';
@@ -8,6 +8,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-latest-socks',
   imports: [AsyncPipe, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './latest-socks.component.html'
 })
 export class LatestSocksComponent implements OnInit {

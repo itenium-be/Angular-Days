@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Sock } from './sock.model';
 import { SocksService } from './socks.service';
@@ -7,6 +7,7 @@ import { AsyncPipe, TitleCasePipe } from '@angular/common';
 @Component({
   selector: 'app-sock',
   imports: [AsyncPipe, TitleCasePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './sock.component.html'
 })
 export class SockComponent {

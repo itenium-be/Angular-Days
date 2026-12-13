@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-section',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 <section class="shop_section" style="margin-bottom: 26px">
   <div class="container">

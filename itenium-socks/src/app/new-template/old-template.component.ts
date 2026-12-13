@@ -1,5 +1,5 @@
 import { AsyncPipe, NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SectionComponent } from './section.component';
 import { of } from 'rxjs';
 import { RouterLink } from '@angular/router';
@@ -17,6 +17,7 @@ import { RouterLink } from '@angular/router';
     RouterLink
   ],
   templateUrl: './old-template.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     img {
       max-width: 200px;

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeroComponent } from './hero.component';
 import { GiftsComponent } from './gifts.component';
@@ -15,6 +15,7 @@ import { LatestSocksComponent } from './latest-socks.component';
     SockReviewsComponent,
     LatestSocksComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './home.component.html'
 })
 export class HomeComponent {}

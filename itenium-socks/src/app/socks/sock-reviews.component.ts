@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { SocksService } from './socks.service';
 import { Review } from './sock.model';
@@ -7,6 +7,7 @@ import { Review } from './sock.model';
 @Component({
   selector: 'app-sock-reviews',
   imports: [AsyncPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './sock-reviews.component.html'
 })
 export class SockReviewsComponent {

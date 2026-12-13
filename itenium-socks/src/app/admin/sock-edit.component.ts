@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SocksService } from '../socks/socks.service';
 import { Observable } from 'rxjs';
 import { Sock } from '../socks/sock.model';
@@ -8,6 +8,7 @@ import { SocksAdminService } from './socks-admin.service';
   selector: 'app-sock-edit',
   templateUrl: './sock-edit.component.html',
   styles: ``,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SockEditComponent {
