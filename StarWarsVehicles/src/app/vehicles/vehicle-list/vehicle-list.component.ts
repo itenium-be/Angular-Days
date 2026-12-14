@@ -1,10 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { VehicleService } from '../vehicle.service';
 
 @Component({
     selector: 'sw-vehicle-list',
     imports: [NgClass],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './vehicle-list.component.html'
 })
 export class VehicleListComponent {

@@ -1,4 +1,4 @@
-import { Component, Input, computed, inject, signal } from '@angular/core';
+import { Component, Input, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -8,6 +8,7 @@ import { CartService } from '../cart.service';
 @Component({
     selector: 'sw-cart-item',
     imports: [DecimalPipe, FormsModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './cart-item.component.html'
 })
 export class CartItemComponent {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 
 import { CartService } from '../cart.service';
@@ -6,6 +6,7 @@ import { CartService } from '../cart.service';
 @Component({
     selector: 'sw-cart-total',
     imports: [DecimalPipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './cart-total.component.html'
 })
 export class CartTotalComponent {

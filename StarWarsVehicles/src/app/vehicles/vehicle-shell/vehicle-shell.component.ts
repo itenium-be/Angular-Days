@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { VehicleListComponent } from "../vehicle-list/vehicle-list.component";
 import { VehicleDetailComponent } from "../vehicle-detail/vehicle-detail.component";
 
@@ -14,6 +14,7 @@ import { VehicleDetailComponent } from "../vehicle-detail/vehicle-detail.compone
     </div>
 </div>
   `,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [VehicleListComponent, VehicleDetailComponent]
 })
 export class VehicleShellComponent {

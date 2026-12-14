@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { CartListComponent } from "../cart-list/cart-list.component";
 import { CartTotalComponent } from "../cart-total/cart-total.component";
 
 @Component({
     imports: [CartListComponent, CartTotalComponent],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <div class='row'>
       <sw-cart-list/>

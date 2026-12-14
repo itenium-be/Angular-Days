@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Vehicle } from '../vehicle';
 import { VehicleService } from '../vehicle.service';
@@ -7,6 +7,7 @@ import { CartService } from '../../cart/cart.service';
 @Component({
     selector: 'sw-vehicle-detail',
     imports: [DecimalPipe],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './vehicle-detail.component.html'
 })
 export class VehicleDetailComponent {
