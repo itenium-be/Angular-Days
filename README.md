@@ -8,16 +8,17 @@ Angular Days
 
 ## Setup
 
-Node: 22.1.0
+- Node: 24
+- Bun: 1.4
 
 ```sh
 git clone --recurse-submodules https://github.com/itenium-be/Angular-Days
 cd Angular-Days
 
-npm install -g @angular/cli
+bun add -g @angular/cli
 
 cd itenium-socks
-npm install
+bun install
 ng serve --open
 ```
 
@@ -30,8 +31,8 @@ ng serve --open
 
 ```sh
 cd socks-backend
-npm install
-npm start
+bun install
+bun start
 ```
 
 
